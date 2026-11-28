@@ -40,6 +40,20 @@ func TestCredentials(t *testing.T) {
 				Nc:        1,
 			},
 		},
+		{
+			input: `Digest username="alice", realm="example.com", nonce="abc123", uri="/", algorithm=MD5, cnonce="deadbeef", qop=auth, nc=80000000, response="0123456789abcdef0123456789abcdef"`,
+			credentials: &Credentials{
+				Username:  "alice",
+				Realm:     "example.com",
+				Nonce:     "abc123",
+				URI:       "/",
+				Response:  "0123456789abcdef0123456789abcdef",
+				Algorithm: "MD5",
+				Cnonce:    "deadbeef",
+				QOP:       "auth",
+				Nc:        0x80000000,
+			},
+		},
 	}
 	for _, tt := range tests {
 		t.Run("", func(t *testing.T) {
